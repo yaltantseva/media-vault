@@ -1,0 +1,47 @@
+type Mutation {
+  addMediaItem(input: AddMediaInput!): MediaItem!
+  updateMediaStatus(input: UpdateMediaStatusInput!): MediaItem!
+  rateMediaItem(input: RateMediaInput!): MediaItem!
+  deleteMediaItem(mediaId: ID!): Boolean!
+  createCollection(input: CreateCollectionInput!): Collection!
+  updateCollection(collectionId: ID!, input: UpdateCollectionInput!): Collection!
+  addToCollection(collectionId: ID!, mediaIds: [ID!]!): Collection!
+  removeFromCollection(collectionId: ID!, mediaId: ID!): Collection!
+  deleteCollection(collectionId: ID!): Boolean!
+}
+
+input AddMediaInput {
+  name: String!
+  type: MediaType!
+  releaseYear: Int
+  description: String
+  posterUrl: String
+  genres: [String!]
+  studio: String
+  castArtists: String
+  status: MediaStatus = PLANNED
+}
+
+input UpdateMediaStatusInput {
+  mediaId: ID!
+  status: MediaStatus!
+}
+
+input RateMediaInput {
+  mediaId: ID!
+  rating: Int!
+  note: String
+}
+
+input CreateCollectionInput {
+  name: String!
+  description: String
+  accessType: AccessType = PRIVATE
+  mediaIds: [ID!]
+}
+
+input UpdateCollectionInput {
+  name: String
+  description: String
+  accessType: AccessType
+}

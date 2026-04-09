@@ -1,0 +1,46 @@
+Запрос на регистрацию пользователя
+
+Метод: POST
+URL: api/v1/register
+
+Пример запроса на сервер: 
+https://{домен}/api/v1/register
+
+// Autorization: Bearer <token>
+
+Request Body:
+{
+  "firstName": "Иван",
+  "surname": "Иванов",
+  "email": "ivan.ivanov@gmail.com",
+  "password": "pass123456",
+  "confirmPassword": "pass123456",
+  "subscribeToNews": true,
+}
+
+Response Body:
+200 OK/201 Created
+{
+  "id": "1234567890",
+  // смотря что нужно отобразить в интерфейсе
+  // "firstName": "Иван",
+  // "surname": "Иванов",
+  // "email": "ivan.ivanov@gmail.com",
+}
+
+Ошибки:
+
+400 Bad Request
+{
+  "error": "Validation error",
+  "message": "Password must be at least 8 characters long"
+}
+
+500 Internal Server Error
+{
+  "error": "Internal Server Error",
+  "message": "An unexpected error occurred. Please try again later."
+}
+
+
+

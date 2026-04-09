@@ -1,0 +1,134 @@
+syntax = "proto3";
+
+package mediacollect;
+
+option go_package = "github.com/mediacollect/api/proto";
+option java_package = "com.mediacollect.api";
+
+// Сервис №1: Фильтрация и сортировка коллекции
+service CollectionService {
+  rpc FilterCollection (FilterRequest) returns (stream MediaItem);
+}
+
+message FilterRequest {
+  repeated string types = 1;
+  repeated string statuses = 2;
+  optional int32 min_year = 3;
+  optional int32 max_year = 4;
+  optional double min_rating = 5;
+  optional double max_rating = 6;
+  repeated string genres = 7;
+  string sort_by = 8;
+  string sort_order = 9;
+  int32 page_size = 10;
+}
+
+message MediaItem {
+  string id = 1;
+  string title = 2;
+  string type = 3;
+  int32 year = 4;
+  double personal_rating = 5;
+  string status = 6;
+  repeated string genres = 7;
+  string poster_url = 8;
+  string date_added = 9;
+}
+
+// Сервис №2: Персональная статистика в реальном времени
+service StatsService {
+  rpc SubscribeToStats (stream UserAction) returns (stream Dashboard);
+}
+
+message UserAction {
+  string user_id = 1;
+  oneof action {
+    AddMediaAction add_media = 2;
+    UpdateStatusAction update_status = 3;
+    AddRatingAction add_rating = 4;
+    RemoveMediaAction remove_media = 5;
+  }
+}
+
+message AddMediaAction {
+  string media_id = 1;
+  string media_type = 2;
+}
+
+message UpdateStatusAction {
+  string media_id = 1;
+  string old_status = 2;
+  string new_status = 3;
+}
+
+message AddRatingAction {
+  string media_id = 1;
+  double rating = 2;
+}
+
+message RemoveMediaAction {
+  string media_id = 1;
+}
+
+message Dashboard {
+  int32 total_items = 1;
+  map<string, int32> by_status = 2;
+  map<string, int32> by_type = 3;
+  map<string, int32> top_genres = 4;
+  repeated MonthlyActivity monthly_activity = 5;
+  double average_rating = 6;
+  int64 last_updated = 7;
+}
+
+message MonthlyActivity {
+  int32 year = 1;
+  int32 month = 2;
+  int32 items_added = 3;
+  int32 items_completed = 4;
+}
+
+// Сервис №3: Мониторинг интеграций для администратора
+service AdminMonitor {
+  rpc CheckAPIStatus (Empty) returns (APIMetrics);
+  rpc WatchMetrics (Empty) returns (stream MetricsSnapshot);
+}
+
+message Empty {}
+
+message APIMetrics {
+  map<string, APIStatus> apis = 1;
+  int64 timestamp = 2;
+}
+
+message APIStatus {
+  bool available = 1;
+  int32 last_response_ms = 2;
+  double error_rate_percent = 3;
+  string last_error = 4;
+  int64 last_success_timestamp = 5;
+  int32 total_requests_24h = 6;
+}
+
+message MetricsSnapshot {
+  APIMetrics api_metrics = 1;
+  int64 timestamp = 2;
+  string snapshot_id = 3;
+}
+
+// Health check
+service Health {
+  rpc Check (HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+message HealthCheckRequest {
+  string service = 1;
+}
+
+message HealthCheckResponse {
+  enum ServingStatus {
+    UNKNOWN = 0;
+    SERVING = 1;
+    NOT_SERVING = 2;
+  }
+  ServingStatus status = 1;
+}

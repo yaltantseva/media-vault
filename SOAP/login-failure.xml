@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope 
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:auth="http://www.mycollectionapp.com/auth">
+    
+    <soapenv:Header>
+        <auth:clientInfo>
+            <auth:deviceId>web-browser-chrome-123</auth:deviceId>
+            <auth:timestamp>2024-05-21T10:00:01Z</auth:timestamp>
+        </auth:clientInfo>
+    </soapenv:Header>
+    
+    <soapenv:Body>
+        <auth:LoginFailureResponse>
+            <auth:status>FAILURE</auth:status>
+            <auth:error>
+                <auth:code>AUTH-001</auth:code>
+                <auth:message>Неверный email или пароль</auth:message>
+            </auth:error>
+            <auth:attempts>
+                <auth:failed>3</auth:failed>
+                <auth:remaining>2</auth:remaining>
+                <auth:maxAttempts>5</auth:maxAttempts>
+            </auth:attempts>
+        </auth:LoginFailureResponse>
+    </soapenv:Body>
+</soapenv:Envelope>

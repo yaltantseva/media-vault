@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema 
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://www.mycollectionapp.com/auth"
+    targetNamespace="http://www.mycollectionapp.com/auth"
+    elementFormDefault="qualified">
+
+    <!-- Простые типы -->
+    <xs:simpleType name="EmailType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value=".+@.+\..+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="StatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="SUCCESS"/>
+            <xs:enumeration value="FAILURE"/>
+            <xs:enumeration value="LOCKED"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ЗАПРОС: Логин -->
+    <xs:element name="LoginRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="email" type="tns:EmailType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ОТВЕТ: Успешный логин -->
+    <xs:element name="LoginSuccessResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="status" type="tns:StatusType" fixed="SUCCESS"/>
+                <xs:element name="sessionToken" type="xs:string"/>
+                <xs:element name="userId" type="xs:string"/>
+                <xs:element name="userName" type="xs:string"/>
+                <xs:element name="email" type="tns:EmailType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ОТВЕТ: Ошибка логина -->
+    <xs:element name="LoginFailureResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="status" type="tns:StatusType" fixed="FAILURE"/>
+                <xs:element name="message" type="xs:string"/>
+                <xs:element name="attemptsRemaining" type="xs:integer"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ОТВЕТ: Блокировка аккаунта -->
+    <xs:element name="LoginLockedResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="status" type="tns:StatusType" fixed="LOCKED"/>
+                <xs:element name="message" type="xs:string"/>
+                <xs:element name="lockedUntil" type="xs:dateTime"/>
+                <xs:element name="remainingMinutes" type="xs:integer"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

@@ -1,0 +1,69 @@
+classDiagram
+    class users {
+        +id: SERIAL PK
+        +nickname: VARCHAR(50) NOT NULL
+        +bio: TEXT
+        +email: VARCHAR(255) NOT NULL UNIQUE
+        +password_hash: VARCHAR(255) NOT NULL
+        +avatar_url: VARCHAR(500)
+        +role: VARCHAR(20) NOT NULL DEFAULT 'user'
+        +is_blocked: BOOLEAN NOT NULL DEFAULT FALSE
+        +failed_login_attempts: INT NOT NULL DEFAULT 0
+        +lockout_end_time: TIMESTAMP
+        +created_at: TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        +public_share_link: VARCHAR(100) UNIQUE
+        +privacy_settings: JSONB
+    }
+
+    class media_items {
+        +id: SERIAL PK
+        +user_id: INT NOT NULL FK
+        +name: VARCHAR(255) NOT NULL
+        +description: TEXT
+        +media_type: VARCHAR(20) NOT NULL
+        +poster_url: VARCHAR(500)
+        +release_year: INT
+        +genres: TEXT[]
+        +studio: VARCHAR(255)
+        +cast_artists: TEXT
+        +status: VARCHAR(20) NOT NULL DEFAULT 'planned'
+        +personal_rating: INT
+        +note: TEXT
+        +status_updated_at: TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        +created_at: TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        +completed_at: TIMESTAMP
+    }
+
+    class collections {
+        +id: SERIAL PK
+        +user_id: INT NOT NULL FK
+        +name: VARCHAR(100) NOT NULL
+        +description: TEXT
+        +access_type: VARCHAR(20) NOT NULL DEFAULT 'private'
+        +created_at: TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    }
+
+    class collection_items {
+        +id: SERIAL PK
+        +collection_id: INT NOT NULL FK
+        +media_id: INT NOT NULL FK
+        +added_at: TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    }
+
+    users "1" -- "0..N" media_items : ""
+    users "1" -- "0..N" collections : ""
+    collections "1" -- "0..N" collection_items : ""
+    media_items "1" -- "0..N" collection_items : ""
+
+    %% CHECK constraints:
+    %% users.role IN ('user', 'admin')
+    %% media_items.media_type IN ('movie', 'series', 'book', 'album')
+    %% media_items.status IN ('planned', 'watching', 'completed', 'dropped')
+    %% media_items.personal_rating BETWEEN 1 AND 10
+    %% media_items.release_year > 1800
+    %% collections.access_type IN ('private', 'public')
+    
+    %% UNIQUE constraints:
+    %% media_items: (user_id, name, media_type, release_year)
+    %% collections: (user_id, name)
+    %% collection_items: (collection_id, media_id)

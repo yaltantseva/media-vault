@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope 
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:auth="http://www.mycollectionapp.com/auth">
+    
+    <soapenv:Header>
+        <auth:clientInfo>
+            <auth:deviceId>web-browser-chrome-123</auth:deviceId>
+            <auth:timestamp>2024-05-21T10:00:01Z</auth:timestamp>
+        </auth:clientInfo>
+    </soapenv:Header>
+    
+    <soapenv:Body>
+        <auth:LoginLockedResponse>
+            <auth:status>LOCKED</auth:status>
+            <auth:error>
+                <auth:code>AUTH-003</auth:code>
+                <auth:message>Аккаунт временно заблокирован</auth:message>
+            </auth:error>
+            <auth:attempts>
+                <auth:failed>5</auth:failed>
+                <auth:remaining>0</auth:remaining>
+                <auth:maxAttempts>5</auth:maxAttempts>
+            </auth:attempts>
+            <auth:lockInfo>
+                <auth:lockedUntil>2024-05-21T10:10:00Z</auth:lockedUntil>
+                <auth:remainingMinutes>10</auth:remainingMinutes>
+            </auth:lockInfo>
+        </auth:LoginLockedResponse>
+    </soapenv:Body>
+</soapenv:Envelope>

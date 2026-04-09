@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope 
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:auth="http://www.mycollectionapp.com/auth"
+    xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+    xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+    
+    <soapenv:Header>
+        <wsse:Security soapenv:mustUnderstand="1">
+            <wsse:UsernameToken wsu:Id="SecurityToken-123">
+                <wsse:Username>ivan.petrov@example.com</wsse:Username>
+                <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">
+                    TXlTZWNyZXRAUHBzc3cwcmQ=
+                </wsse:Password>
+                <wsse:Nonce EncodingType="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary">
+                    YjJjM2Q0ZTU=
+                </wsse:Nonce>
+                <wsu:Created>2024-05-21T10:00:00Z</wsu:Created>
+            </wsse:UsernameToken>
+        </wsse:Security>
+        
+        <auth:clientInfo>
+            <auth:deviceId>web-browser-chrome-123</auth:deviceId>
+            <auth:timestamp>2024-05-21T10:00:00Z</auth:timestamp>
+            <auth:nonce>a1b2c3d4e5f6g7h8</auth:nonce>
+        </auth:clientInfo>
+    </soapenv:Header>
+    
+    <soapenv:Body>
+        <auth:LoginRequest>
+            <auth:email>ivan.petrov@example.com</auth:email>
+        </auth:LoginRequest>
+    </soapenv:Body>
+</soapenv:Envelope>

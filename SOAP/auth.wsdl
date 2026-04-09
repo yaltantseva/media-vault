@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions 
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:tns="http://www.mycollectionapp.com/auth-service"
+    xmlns:auth="http://www.mycollectionapp.com/auth"
+    targetNamespace="http://www.mycollectionapp.com/auth-service">
+    xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+    xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+
+    <!-- ============================================ -->
+    <!-- 1. TYPES (Типы)           -->
+    <!-- ============================================ -->
+    <wsdl:types>
+        <xsd:schema 
+            xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import 
+                namespace="http://www.mycollectionapp.com/auth" 
+                schemaLocation="auth.xsd"/>
+            <xsd:import 
+              namespace="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+              schemaLocation="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"/>    
+        </xsd:schema>
+    </wsdl:types>
+
+    <!-- ============================================ -->
+    <!-- 2. MESSAGES (Сообщения)                     -->
+    <!-- ============================================ -->
+    
+    <wsdl:message name="LoginRequestMessage">
+        <wsdl:part name="parameters" element="auth:LoginRequest"/>
+        <wsdl:part name="clientInfo" element="auth:clientInfo"/>
+    </wsdl:message>
+
+    <wsdl:message name="LoginResponseMessage">
+        <wsdl:part name="parameters" element="auth:LoginResponse"/>
+    </wsdl:message>
+
+    <!-- ============================================ -->
+    <!-- 3. PORT TYPE (Тип порта)                    -->
+    <!-- ============================================ -->
+    <wsdl:portType name="AuthPortType">
+        <wsdl:operation name="Login">
+            <wsdl:input message="tns:LoginRequestMessage"/>
+            <wsdl:output message="tns:LoginResponseMessage"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <!-- ============================================ -->
+    <!-- 4. BINDING (Привязка)                        -->
+    <!-- ============================================ -->
+    <wsdl:binding name="AuthSoapBinding" type="tns:AuthPortType">
+    <soap:binding 
+        style="document" 
+        transport="http://schemas.xmlsoap.org/soap/http"/>
+    
+    <wsdl:operation name="Login">
+        <soap:operation soapAction="http://www.mycollectionapp.com/auth/login"/>
+        
+          <wsdl:input>
+              <soap:header 
+                  message="tns:LoginRequestMessage" 
+                  part="clientInfo" 
+                  use="literal"/>
+              <soap:header 
+                  message="tns:LoginRequestMessage" 
+                  part="Security" 
+                  use="literal"/>
+              <soap:body 
+                  parts="parameters" 
+                  use="literal"/>
+          </wsdl:input>
+          
+          <wsdl:output>
+              <soap:body use="literal"/>
+          </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <!-- ============================================ -->
+    <!-- 5. SERVICE (Сервис)                          -->
+    <!-- ============================================ -->
+    <wsdl:service name="AuthService">
+        <wsdl:port name="AuthPort" binding="tns:AuthSoapBinding">
+            <soap:address location="http://localhost:8080/mycollection/auth"/>
+        </wsdl:port>
+        
+        <wsdl:port name="AuthPortProduction" binding="tns:AuthSoapBinding">
+            <soap:address location="https://api.mycollectionapp.com/auth"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

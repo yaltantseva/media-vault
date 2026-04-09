@@ -1,0 +1,44 @@
+type Query {
+  me: User
+  mediaItem(id: ID!): MediaItem
+  myMediaItems(filter: MediaFilter, sort: MediaSort, pagination: PaginationInput): [MediaItem!]!
+  userMediaItems(userId: ID!, filter: MediaFilter, sort: MediaSort, pagination: PaginationInput): [MediaItem!]!
+  collection(id: ID!): Collection
+  myCollections: [Collection!]!
+  userCollections(userId: ID!): [Collection!]!
+  publicCollection(shareId: ID!): Collection
+  myStats: UserStats
+}
+
+input MediaFilter {
+  type: MediaType
+  status: MediaStatus
+  genre: String
+  year: Int
+  minRating: Int
+  maxRating: Int
+  search: String
+}
+
+input MediaSort {
+  field: MediaSortField! = CREATED_AT
+  order: SortOrder! = DESC
+}
+
+enum MediaSortField {
+  CREATED_AT
+  NAME
+  PERSONAL_RATING
+  RELEASE_YEAR
+  STATUS
+}
+
+enum SortOrder {
+  ASC
+  DESC
+}
+
+input PaginationInput {
+  limit: Int = 20
+  offset: Int = 0
+}

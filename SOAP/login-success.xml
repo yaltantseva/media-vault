@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope 
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:auth="http://www.mycollectionapp.com/auth">
+    
+    <soapenv:Header>
+        <auth:clientInfo>
+            <auth:deviceId>web-browser-chrome-123</auth:deviceId>
+            <auth:timestamp>2024-05-21T10:00:01Z</auth:timestamp>
+        </auth:clientInfo>
+    </soapenv:Header>
+    
+    <soapenv:Body>
+        <auth:LoginSuccessResponse>
+            <auth:status>SUCCESS</auth:status>
+            <auth:sessionToken>sX8kL2pR9mQ4vN6bJ3hF7dG1wA5cY2eU</auth:sessionToken>
+            <auth:expiresIn>3600</auth:expiresIn>
+            <auth:user>
+                <auth:userId>550e8400-e29b-41d4-a716-446655440000</auth:userId>
+                <auth:userName>Иван Петров</auth:userName>
+                <auth:email>ivan.petrov@example.com</auth:email>
+            </auth:user>
+        </auth:LoginSuccessResponse>
+    </soapenv:Body>
+</soapenv:Envelope>

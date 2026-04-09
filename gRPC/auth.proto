@@ -1,0 +1,151 @@
+syntax = "proto3";
+
+package mediacollect.auth;
+
+option go_package = "github.com/mediacollect/api/auth/proto";
+option java_package = "com.mediacollect.auth.api";
+
+// Сервис аутентификации
+service AuthService {
+  rpc Register (RegisterRequest) returns (RegisterResponse);
+  rpc Login (LoginRequest) returns (LoginResponse);
+  rpc Logout (LogoutRequest) returns (LogoutResponse);
+  rpc RefreshToken (RefreshTokenRequest) returns (RefreshTokenResponse);
+  rpc VerifyEmail (VerifyEmailRequest) returns (VerifyEmailResponse);
+  rpc ChangePassword (ChangePasswordRequest) returns (ChangePasswordResponse);
+}
+
+message RegisterRequest {
+  string email = 1;
+  string username = 2;
+  string password = 3;
+  string confirm_password = 4;
+}
+
+message RegisterResponse {
+  bool success = 1;
+  string message = 2;
+  string user_id = 3;
+  bool email_sent = 4;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  bool success = 1;
+  string message = 2;
+  string access_token = 3;
+  string refresh_token = 4;
+  int64 expires_in = 5;
+  UserInfo user = 6;
+}
+
+message UserInfo {
+  string id = 1;
+  string email = 2;
+  string username = 3;
+  bool is_email_verified = 4;
+  string role = 5;
+  int64 created_at = 6;
+}
+
+message LogoutRequest {
+  string access_token = 1;
+  string refresh_token = 2;
+}
+
+message LogoutResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message RefreshTokenRequest {
+  string refresh_token = 1;
+}
+
+message RefreshTokenResponse {
+  bool success = 1;
+  string message = 2;
+  string access_token = 3;
+  int64 expires_in = 4;
+}
+
+message VerifyEmailRequest {
+  string user_id = 1;
+  string verification_code = 2;
+}
+
+message VerifyEmailResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ChangePasswordRequest {
+  string user_id = 1;
+  string old_password = 2;
+  string new_password = 3;
+  string confirm_new_password = 4;
+}
+
+message ChangePasswordResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// Сервис авторизации (проверка прав доступа)
+service AuthzService {
+  rpc CheckPermission (PermissionRequest) returns (PermissionResponse);
+  rpc ValidateToken (ValidateTokenRequest) returns (ValidateTokenResponse);
+}
+
+message PermissionRequest {
+  string access_token = 1;
+  string resource = 2;
+  string action = 3;
+  optional string resource_id = 4;
+}
+
+message PermissionResponse {
+  bool allowed = 1;
+  string reason = 2;
+  UserContext user_context = 3;
+}
+
+message UserContext {
+  string user_id = 1;
+  string role = 2;
+  bool is_email_verified = 3;
+  map<string, string> metadata = 4;
+}
+
+message ValidateTokenRequest {
+  string access_token = 1;
+}
+
+message ValidateTokenResponse {
+  bool valid = 1;
+  string message = 2;
+  UserContext user_context = 3;
+  int64 expires_at = 4;
+}
+
+// Сервис Health Check
+service Health {
+  rpc Check (HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+message HealthCheckRequest {
+  string service = 1;
+}
+
+message HealthCheckResponse {
+  enum ServingStatus {
+    UNKNOWN = 0;
+    SERVING = 1;
+    NOT_SERVING = 2;
+  }
+  ServingStatus status = 1;
+}

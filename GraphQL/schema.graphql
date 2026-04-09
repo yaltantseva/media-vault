@@ -1,0 +1,97 @@
+scalar DateTime
+
+enum MediaType {
+  MOVIE
+  TV_SERIES
+  ALBUM
+  BOOK
+}
+
+enum MediaStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+  DROPPED
+}
+
+enum AccessType {
+  PRIVATE
+  PUBLIC
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+type User {
+  id: ID!
+  nickname: String!
+  bio: String
+  email: String!
+  avatarUrl: String
+  role: UserRole!
+  isBlocked: Boolean!
+  mediaItems: [MediaItem!]!
+  collections: [Collection!]!
+}
+
+type MediaItem {
+  id: ID!
+  name: String!
+  description: String
+  type: MediaType!
+  posterUrl: String
+  releaseYear: Int
+  genres: [String!]!
+  studio: String
+  castArtists: String
+  status: MediaStatus!
+  statusUpdatedAt: DateTime!
+  personalRating: Int
+  note: String
+  createdAt: DateTime!
+  user: User!
+  collections: [Collection!]!
+}
+
+type Collection {
+  id: ID!
+  name: String!
+  description: String
+  accessType: AccessType!
+  createdAt: DateTime!
+  user: User!
+  mediaItems: [MediaItem!]!
+}
+
+type CollectionItem {
+  id: ID!
+  addedAt: DateTime!
+  collection: Collection!
+  mediaItem: MediaItem!
+}
+
+type UserStats {
+  totalItems: Int!
+  byStatus: [StatusCount!]!
+  byGenre: [GenreCount!]!
+  monthlyActivity: [MonthlyActivity!]!
+  averageRating: Float
+}
+
+type StatusCount {
+  status: MediaStatus!
+  count: Int!
+}
+
+type GenreCount {
+  genre: String!
+  count: Int!
+}
+
+type MonthlyActivity {
+  month: String!
+  addedCount: Int!
+  completedCount: Int!
+}
